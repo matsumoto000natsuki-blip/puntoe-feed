@@ -68,7 +68,7 @@
     if((h=find('ほかの福袋'))&&(e=h.nextElementSibling)&&e.tagName==='UL'){
       var g=mk('div','fk-o'); [].forEach.call(e.children,function(li){ var a=li.querySelector('a'), p=a&&(a.href.match(/pid=(\d+)/)||[])[1]; if(!p) return;
         var b=link(L[p]?'/product/-/'+L[p]:a.href); b.appendChild(im(C+'product/'+p+'.jpg?cmsp_timestamp=20261230',a.textContent)); b.appendChild(mk('span','',a.textContent)); b.appendChild(mk('i','','定価 '+TK[p]+'（税込）')); b.appendChild(mk('b','',li.textContent.replace(a.textContent,'').trim())); g.appendChild(b); });
-      e.style.display='none'; e.after(g); h.style.display='none'; var ob=im(F+'fk27_obi/obi_hoka.jpg','ほかの福袋'); ob.style.margin='34px 0 18px'; h.after(ob);
+      e.style.display='none'; e.after(g); h.style.display='none'; var ob=im(F+'fk27_obi/obi_hoka.jpg?v=2','ほかの福袋'); ob.style.margin='34px 0 18px'; h.after(ob);
     }
     var z=[].filter.call(w.querySelectorAll('p > a[href*="gid=3240041"]'),function(a){ return /一覧/.test(a.textContent); })[0];
     if(z){ var b=link(G,'fk-b'); b.appendChild(im(F+'mail_vol173_1231/fk27_list_banner.jpg','福袋2027 福袋の一覧を見る')); z.parentNode.after(b); z.parentNode.style.display='none'; }
