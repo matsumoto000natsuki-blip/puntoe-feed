@@ -64,7 +64,14 @@
     var z=[].filter.call(w.querySelectorAll('p > a[href*="gid=3240041"]'),function(a){ return /一覧/.test(a.textContent); })[0];
     if(z){ var b=link(G,'fk-b'); b.appendChild(im(F+'mail_vol173_1231/fk27_list_banner.jpg','福袋2027 福袋の一覧を見る')); z.parentNode.after(b); z.parentNode.style.display='none'; }
   }
-  if(Date.now()>=Date.parse('2027-01-05T00:00:00+09:00')) return;
+  /* Square の「商品一覧」（/s/shop）は、商品を一覧に出していないので空。福袋の一覧（1/5 からはショップのトップ）へ（本人 12/30 21:27「商品一覧押すと何もない。やばい」） */
+  var END=Date.now()>=Date.parse('2027-01-05T00:00:00+09:00'), TOP=END?'https://shop.puntoe.jp/':G;
+  if(/^\/(s\/shop\/?)?$/.test(location.pathname)){ location.replace(TOP); return; }
+  function nav(){ [].forEach.call(document.querySelectorAll('a[href*="/s/shop"]'),function(a){ a.setAttribute('href',TOP); a.setAttribute('data-pt-fixed','1'); }); }
+  document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a'); if(a&&(/\/s\/shop/.test(a.getAttribute('href')||'')||/^(商品一覧|すべての商品)$/.test(a.textContent.trim()))){ e.preventDefault(); e.stopImmediatePropagation(); location.assign(TOP); } },true);
+  try{ new MutationObserver(nav).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  nav();
+  if(END) return;
   var s=mk('style'); s.textContent='.w-product-description figure{margin:16px 0}.w-product-description img{display:block;width:100%;height:auto}.w-product-description figcaption{font-size:12px;color:#8a7d70;margin-top:5px;text-align:center}'
     +'.w-product-description .fk-iro{margin:8px 0 14px!important;padding:12px 14px;border:1px solid #a98a5b;border-radius:6px;background:#fff;color:#7a1420;font-size:15px!important;line-height:1.7!important;text-align:center}'
     +'.fk-o{display:grid;gap:26px;margin:14px 0 30px}.fk-o a{display:block;text-decoration:none!important;text-align:center}.fk-o span{display:block;margin-top:10px;color:#3a3330;font-size:14px;line-height:1.7}.fk-o b{display:block;color:#7a1420;font-size:16px}.fk-b{display:block;margin:10px 0 28px}'
