@@ -17,7 +17,7 @@
   function txt(e,t){ if(e&&e.textContent!==t) e.textContent=t; }
   function note(id){
     var w=document.querySelector('.add-to-cart__wrapper'); if(!w||document.querySelector('.fk-n')) return;
-    var n=mk('div','fk-n'), pid=B[id]; n.appendChild(mk('p','fk-m','ほかの福袋もカートに入れて、まとめてお会計できます。')); n.appendChild(mk('p','',N));
+    var n=mk('div','fk-n'), pid=B[id]; n.appendChild(mk('p','',N));
     if(pid){ var k=mk('div','fk-k'); k.appendChild(mk('p','fk-h','クレジットカードでうまく進めないときは')); k.appendChild(mk('p','','お支払い画面でクレジットカード会社の認証が進まない場合は、銀行振込・代引きでもご注文いただけます。'));
       var a=link('https://shop.puntoe.jp/?pid='+pid,'fk-a'); a.textContent='銀行振込・代引きで注文する'; k.appendChild(a); n.appendChild(k); }
     w.after(n);
