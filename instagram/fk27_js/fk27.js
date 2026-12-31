@@ -9,6 +9,9 @@
   function mk(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x) e.textContent=x; return e; }
   function im(s,a){ var i=mk('img'); i.src=s; i.alt=a||''; i.loading='lazy'; return i; }
   function link(u,c){ var a=mk('a',c); a.href=u; a.setAttribute('data-pt-fixed','1'); return a; }
+  /* 本人 2026-12-31 選ぶ質問「「数量限定」に替えて全部入れる」：Square の商品写真（丸の中が 限定 N セット）を、数量限定の版で見せる。Square データで写真を入れ替えたら写真の番号が変わるので、そのあとは何もしない */
+  var SW={"NRPR56CVDCEXYA5R3DNGHZNT":"195449184.jpg?cmsp_timestamp=20261231163422","TCTDQYESYVQLRVM5VPMO5RGZ":"195262373.jpg?cmsp_timestamp=20261231163519","GSB7ENESINHOBNKDCSYIN3S3":"195262380.jpg?cmsp_timestamp=20261231163600"};
+  function sw(){ try{ [].forEach.call(document.querySelectorAll('img'),function(i){ var m=(i.getAttribute('src')||'').match(/(NRPR56CVDCEXYA5R3DNGHZNT|TCTDQYESYVQLRVM5VPMO5RGZ|GSB7ENESINHOBNKDCSYIN3S3)/); if(m){ i.removeAttribute('srcset'); i.src=C+'product/'+SW[m[1]]; } }); }catch(e){} }
   /* カートのまわり＝藤のページの文をそのまま（build_fuji.py の BUY_NOTE・bank_box）。本人 12/30 21:25「過去のカート周りをそのままいれて」 */
   var B={"6RAX2Q54ZWHMFCWFMXKRXFMX":195262353,"PKBCYDEC5H4FPBTBEHQSNFG6":195262364,"55PT65AYXBQAOYLCQKQGLJS3":195449158,"J6VMUNJO2M6HJYM73TKAVHCY":195449180,"VLKG4BTLZRDZBXSIWSSDIEQQ":195449184,"7IMHMH5L2C7XPBDDIGXMVITI":195449192,"4QKNUHR52MATGOLSC5NLWCOI":195262373,"NDW6XMYCL3RYKG4AU7CF22DS":195262380,"NG7OSP3CFPPLV4RCMADN6ZAY":195262385,"YI5KEPLSOBLDARA74M4NA6VG":195449197,"72VHEHWJSHUWHEYP4M334XTM":195449201,"UX5OZ52PEQAZAZ52XFT4LOQR":195498036,"D6B2ZAODGVS3SBIGM5GNHX4I":195449241,"5BPJKT5A2SJLFJQQOPOJHKDK":195449284,"LVWXNHTOH5GNT3DSE6YMFSWM":195449313};
   var N='お支払いはクレジットカード・Apple Pay・Google Payです。お会計は Square（スクエア）のページに移りますが、Puntoeが用意した正規のページです。通常のポイントの付加と利用ができませんのでご了承ください。';
@@ -39,7 +42,7 @@
     var m=leaf('追加の税金および手数料は、お会計時に計算されます'); if(m){ m.setAttribute('data-fk','追加の税金および手数料は、お会計時に計算されます'); txt(m,'送料無料でお届けします。'); }
   }
   function put(){
-    cart(); var me=location.pathname.split('/').pop(); if(D[me]){ note(me); ship(); }
+    sw(); cart(); var me=location.pathname.split('/').pop(); if(D[me]){ note(me); ship(); }
     var id=location.pathname.split('/').pop(), d=D[id], w=document.querySelector('.w-product-description'); if(!d||!w||w.querySelector('.fk-on')) return;
     var cards=[].filter.call(w.querySelectorAll('div'),function(x){ return x.firstElementChild&&x.firstElementChild.tagName==='H4'&&x.querySelector('a[href*="?pid="]'); });
     if(cards.length!==d.length) return;
@@ -92,5 +95,6 @@
     +'.fk-k{margin:14px 0 0;padding:14px 16px;border:1px solid #d9cfc4;border-radius:8px;background:#faf7f3}.fk-k .fk-h{font-size:14px;color:#3a3330}.fk-a{display:block;padding:11px 10px;border:1px solid #7a1420;border-radius:6px;color:#7a1420!important;text-align:center;text-decoration:none!important;font-size:14px;background:#fff}';
   document.head.appendChild(s);
   try{ new MutationObserver(put).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  try{ new MutationObserver(sw).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['src']}); }catch(e){}
   put();
 })();
