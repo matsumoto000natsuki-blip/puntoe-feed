@@ -8,7 +8,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 if(!/[?&]fk=preview/.test(q)&&!t&&(n<Date.UTC(2027,0,1,6)||n>=Date.UTC(2027,0,4,15)))return;
 var I="https://matsumoto000natsuki-blip.github.io/puntoe-feed/instagram/fk27_badge/",S="https://cdn5.editmysite.com/app/store/api/v28/editor/users/156255579/sites/145503950632757482/store-locations/EB9DGAZ11ZWWE/products/",done={};
 function imgs(){return [].filter.call(document.images,function(i){var s=i.getAttribute("data-src")||i.getAttribute("src")||"",m=s.match(/\/product\/(\d+)(_th)?\.jpg/);if(!m||!M[m[1]])return false;i._fk=m[1];return true})}
-function put(p,k){imgs().forEach(function(i){if(i._fk!==p)return;var u=I+k+"_"+p+".jpg";i.removeAttribute("srcset");if(i.hasAttribute("data-src"))i.setAttribute("data-src",u);i.src=u})}
+function put(p,k){imgs().forEach(function(i){if(i._fk!==p)return;var u=I+k+"_"+p+".jpg?v=2";i.removeAttribute("srcset");if(i.hasAttribute("data-src"))i.setAttribute("data-src",u);i.src=u})}
 function sq(p){return fetch(S+M[p]+"/skus?page=1&per_page=100").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.data||!j.data.length)throw 0;return j.data.reduce(function(a,s){if(typeof s.inventory!=="number")throw 0;return a+Math.max(0,s.inventory)},0)})}
 function cm(p){return fetch("/?pid="+p).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){var m=new TextDecoder("euc-jp").decode(b).match(/var\s+Colorme\s*=\s*(\{[\s\S]*?\});/),o=JSON.parse(m[1]).product,v=o.variants||[];return v.length?v.reduce(function(a,x){if(typeof x.stock_num!=="number")throw 0;return a+Math.max(0,x.stock_num)},0):Math.max(0,o.stock_num||0)})}
 function one(p){if(t){put(p,t);return}
