@@ -52,8 +52,8 @@
     });
     /* はじめの文（商品の状態の下）：写真 → 2文 → 写真 */
     var st=[].filter.call(w.querySelectorAll('h4'),function(q){ return q.textContent.trim()==='商品の状態'; })[0], ul=st&&st.nextElementSibling;
-    /* 本人 2026-12-31 12:54「ニュアラのセットは、在庫過多ではなくて販売終了予定に変えて」 */
-    if(ul&&/^(6RAX2Q54ZWHMFCWFMXKRXFMX|J6VMUNJO2M6HJYM73TKAVHCY|VLKG4BTLZRDZBXSIWSSDIEQQ)$/.test(id)) [].forEach.call(ul.querySelectorAll('li'),function(q){ if(!q.children.length) q.textContent=q.textContent.replace('在庫過多','販売終了予定'); });
+    /* 本人 2026-12-31 12:54「ニュアラのセットは、在庫過多ではなくて販売終了予定に変えて」・13:38「スキンビキニ、Puntoeのブラ、これも終了予定」 */
+    if(ul&&/^(6RAX2Q54ZWHMFCWFMXKRXFMX|J6VMUNJO2M6HJYM73TKAVHCY|VLKG4BTLZRDZBXSIWSSDIEQQ|55PT65AYXBQAOYLCQKQGLJS3|7IMHMH5L2C7XPBDDIGXMVITI)$/.test(id)) [].forEach.call(ul.querySelectorAll('li'),function(q){ if(!q.children.length) q.textContent=q.textContent.replace(/在庫(過多|僅少)/,'販売終了予定'); });
     if(ul&&E[id]!=null){ var ls=[], q0=ul.nextElementSibling, use=null; while(q0&&q0.tagName==='P'){ ls.push(q0); q0=q0.nextElementSibling; }
       if(X[id]&&ls.length){ use=ls.filter(function(q){ return q.querySelector('a[href*="gid=3241502"]'); })[0]; var nl=X[id].map(function(s){ return use&&/使い方はこちら/.test(s)?use:mk('p','',s); }); ls.forEach(function(q){ if(q!==use) q.remove(); }); ls=nl; }
       var fs=P[E[id]].split('|').filter(Boolean).map(function(s){ return fig(s,'福袋の写真'); }), k0=Math.max(1,Math.ceil(ls.length/Math.max(1,fs.length))), pt=ul, put1=function(x){ pt.after(x); pt=x; };
