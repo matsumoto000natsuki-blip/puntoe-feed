@@ -74,7 +74,7 @@
       h.after(im(C+'etc/fk27_banner_kuji_135.jpg','全員にあたる！はずれナシ！豪華な福引き　1等 10種類の石から選べる 10金オーダーネックレス 3本　2等 天然石つき おまもりシュシュ 7本　3等 期限なし500円クーポン 135本')); }
     if((h=find('ほかの福袋'))&&(e=h.nextElementSibling)&&e.tagName==='UL'){
       var g=mk('div','fk-o'); [].forEach.call(e.children,function(li){ var a=li.querySelector('a'), p=a&&(a.href.match(/pid=(\d+)/)||[])[1]; if(!p) return;
-        var b=link(L[p]?'/product/-/'+L[p]:a.href); b.appendChild(im(C+'product/'+p+'.jpg?cmsp_timestamp=20261230',a.textContent)); b.appendChild(mk('span','',a.textContent)); b.appendChild(mk('i','','定価 '+TK[p]+'（税込）')); b.appendChild(mk('b','',li.textContent.replace(a.textContent,'').trim())); g.appendChild(b); });
+        var b=link(L[p]?'/product/-/'+L[p]:a.href); b.appendChild(im(C+'product/'+p+'.jpg?cmsp_timestamp=20261230',a.textContent)); b.appendChild(mk('span','',a.textContent)); b.appendChild(mk('i','','定価 '+TK[p]+'（税込）')); b.appendChild(mk('b','',(p==='195262364'?'15,000円（税込）':li.textContent.replace(a.textContent,'').trim()))); g.appendChild(b); });
       e.style.display='none'; e.after(g); h.style.display='none'; var ob=im(F+'fk27_obi/obi_hoka.jpg?v=2','ほかの福袋'); ob.style.margin='34px 0 18px'; h.after(ob);
     }
     var z=[].filter.call(w.querySelectorAll('p > a[href*="gid=3240041"]'),function(a){ return /一覧/.test(a.textContent); })[0];
